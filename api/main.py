@@ -1,10 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import RedirectResponse
-from api.routers import auth, professional, staff
+from api.core.handle_exceptions import register_exception_handlers
+from api.routers import auth, professional, staff, subscription_plan
 from starlette import status
 
 app = FastAPI()
+register_exception_handlers(app)
 origins = ["*"]
 # Allow CORS for React frontend
 app.add_middleware(
@@ -21,4 +23,5 @@ async def root():
 app.include_router(auth.router)
 app.include_router(professional.router)
 app.include_router(staff.router)
+app.include_router(subscription_plan.router)
 

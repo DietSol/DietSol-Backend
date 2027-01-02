@@ -1,2 +1,18 @@
+# Virtual environments
 /venv/
-.vscode
+/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/
+
+# Personal notes
+anand_ref_doc.md
